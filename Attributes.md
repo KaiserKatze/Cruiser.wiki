@@ -32,6 +32,7 @@ The predefined attributes are categorized into 3 groups according to their purpo
     * Deprecated
 
 ## Overview
-||Attribute||`class` Version||Java SE Version||
-||ConstantValue||45.3||1.0.2||
-||RuntimeInvisibleParameterAnnotations||49.0||5.0||
+Attribute                           |`class` Version|Java SE Version
+------------------------------------|---------------|---------------
+ConstantValue                       |45.3           |1.0.2
+RuntimeInvisibleParameterAnnotations|49.0           |5.0
