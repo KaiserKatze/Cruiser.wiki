@@ -33,7 +33,7 @@ The predefined attributes are categorized into 3 groups according to their purpo
 
 ## Overview
 Attribute                           |`class` Version|Java SE Version|Location
-------------------------------------|---------------|---------------|-------------
+------------------------------------|---------------|---------------|--------------------------------------
 ConstantValue                       |45.3           |1.0.2          |`field_info`
 Code                                |45.3           |1.0.2          |`method_info`
 Exceptions                          |45.3           |1.0.2          |`method_info`
