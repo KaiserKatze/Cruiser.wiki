@@ -1,6 +1,6 @@
 ## `ClassFile` Structure
 In `java.h` offered by Cruiser, `ClassFile` structure looks like this:
-````
+````C
 ClassFile {
     u4               magic;
     u2               minor_version;
