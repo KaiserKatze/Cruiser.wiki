@@ -1,4 +1,4 @@
-#Decompiling
+# Decompiling
 Decompiling of Cruiser is divided into several parts:
 * Parameter and Local Variable Analysis
 * Arithmetic
@@ -9,3 +9,6 @@ Decompiling of Cruiser is divided into several parts:
 * Throwing and Handling Exceptions
 * Synchronization
 * Annotations
+
+## Parameter and Local Variable Analysis
+When parsing method signature in `method_info`, aka parameter table and return type, **Cruiser** counts the number of parameters(N_p) and pass it to decompiling module. Then **Cruiser** retrieves the value(N_l) of member `max_locals` in corresponding `Code` attribute. 
