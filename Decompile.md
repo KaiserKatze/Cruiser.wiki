@@ -1,5 +1,5 @@
 # Decompiling
-Decompiling of Cruiser is divided into several parts:
+Decompiling of Java bytecode is divided by Cruiser into several parts:
 * Parameter and Local Variable Analysis
 * Arithmetic
 * Accessing Constant Pool
