@@ -16,7 +16,7 @@ When parsing method signature in `method_info`, aka parameter table and return t
 ## Arithmetic
 Java's arithmetic operation in bytecode always starts with two operands that push numeric values onto the stack and ends with a calculation operand.
 There are several kinds of numeric operands:
-* **xconst_y**:
+* **Xconst_Y**:
 ````
     aconst_null;
     iconst_m1, iconst_0, iconst_1, iconst_2, iconst_3, iconst_4, iconst_5;
@@ -24,7 +24,7 @@ There are several kinds of numeric operands:
     fconst_0, fconst_1, fconst_2;
     dconst_0, dconst_1;
 ````
-* **xload**/**xload_y**:
+* **Xload**/**Xload_Y**:
 ````
     iload, lload, fload, dload, aload;
     iload_0, iload_1, iload_2, iload_3;
@@ -33,8 +33,17 @@ There are several kinds of numeric operands:
     dload_0, dload_1, dload_2, dload_3;
     aload_0, aload_1, aload_2, aload_3;
 ````
-* **bipush**/**sipush**
-* **ldc**/**ldc_w**/**ldc2_w**
+* **Xipush**
+````
+    bipush, sipush;
+````
+* **ldcX**
+````
+    ldc, ldc_w, ldc2_w;
+````
+* **invokeX**
+````
+````
 
 ## Arrays
 Arrays can be either written to or read from with corresponding **xastore** or **xaload** operands.
