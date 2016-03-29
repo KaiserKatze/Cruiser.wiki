@@ -35,5 +35,6 @@ There are several kinds of numeric operands:
 ````
 * **bipush**/**sipush**
 * **ldc**/**ldc_w**/**ldc2_w**
+
 ## Arrays
 Arrays can be either written to or read from with corresponding **xastore** or **xaload** operands.
