@@ -74,7 +74,7 @@ V" → V                   // solo value
 C' → V V C               // compare integer values
    | V V C C             // compare double values
    | V Co                // compare object values
-   | V" CI               // instanceof
+   | V" CI ifeq          // instanceof
 
 I' → V I                 // invoke instance methods without arguments
    | I                   // invoke static methods without arguments
