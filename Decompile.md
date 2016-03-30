@@ -24,4 +24,6 @@ Opcodes from `istore`(0x36) to `astore_3`(0x4e) will be defined as **A**, which 
 
 Opcodes from `iastore`(0x4f) to `sastore`(0x56) will be defined as **A'**.
 
+Opcodes from `iadd`(0x60) to `iinc`(0x84) will be defined as **Σ**, which means _calculation_.
+
 Opcodes that aren't mentioned here will be defined as **ε**.
