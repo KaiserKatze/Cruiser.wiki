@@ -24,8 +24,8 @@ From `istore`(0x36) to `astore_3`(0x4e)|**A**
 From `iastore`(0x4f) to `sastore`(0x56)|**A'**
 From `iadd`(0x60) to `iinc`(0x84)|**Σ**
 From `lcmp`(0x94) to `if_acmpne`(0xa6)|**C**
-`goto`(0xa7)|**G**
-`jsr`(0xa8)|**J**
+`goto`(0xa7), `goto_w`(0xc8)|**G**
+`jsr`(0xa8), `jsr_w`(0xc9)|**J**
 `ret`(0xa9)|**R'**
 `tableswitch`(0xaa)|**S<sub>T</sub>**
 `lookupswitch`(0xab)|**S<sub>L</sub>**
@@ -34,5 +34,12 @@ From `getstatic`(0xb2) to `putfield`(0xb5)|**F**
 From `invokevirtual`(0xb6) to `invokedynamic`(0xba)|**I**
 `new`(0xbb)|**N**
 `newarray`(0xbc), `anewarray`(0xbd)|**N<sub>A</sub>**
+`multianewarray`(0xc5)|**N<sub>M</sub>**
 `arraylength`(0xbe)|**L**
+`athrow`(0xbf)|**T**
+`checkcast`(0xc0)|**X**
+`instanceof`(0xc1)|**C<sub>I</sub>**
+`monitorenter`(0xc2)|**M<sub>i</sub>**
+`monitorexit`(0xc3)|**M<sub>o</sub>**
+`ifnull`(0xc6), `ifnonnull`(0xc7)|**C<sub>O</sub>**
 Other|**ε**
