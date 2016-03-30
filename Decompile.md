@@ -89,7 +89,9 @@ T" → V" T         // throw
 T' → E Y          // single try-catch block
    | T' Y         // try and multi-catch block
 Y  → A E          // catch block
-F" → E J R  A J T"  A E R'             // try-finally
-   | E G  Y G  J R  A J T"  A E R'     // try-catch-finally
-   | E G  Y  J R  A J T"  A E R'       // try-catch-finally
+
+F" → E F"                              // single try-finally could result from this grammar
+   | G Y F"                            // add one catch block
+   | G F"                              // `javac` compiler used to output necessary `goto`
+   | J R  A J T" A E R'                // finally block
 ````
