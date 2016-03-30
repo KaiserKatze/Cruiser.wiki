@@ -48,16 +48,17 @@ Other|**ε**
 #### Productions
 Given _code_(**E**) retrieved from `Code` attribute, it could derive:
 ````
-E → E R                  // return from the method
-  | V"                   // solo value
-  | V" A                 // assignment
-  | V" V" A'             // assignment of array entry
-  | G E C'               // while loop
-  | C' E E               // if-else
-  | S                    // switch
-  | T"                   // throw a Throwable
-  | T'                   // handle exceptions
-  | Mi E Mo              // synchronized block
+E  → E R                 // return from the method
+   | V"                  // solo value
+   | V" A                // assignment
+   | V" V" A'            // assignment of array entry
+   | G E C'              // while loop
+   | C' E E              // if-else
+   | S                   // switch
+   | T"                  // throw a Throwable
+   | T'                  // handle exceptions
+   | Mi E Mo             // synchronized block
+   | ε                   // empty
 
 V" → V
    | V" V" Σ             // arithmetic calculation
