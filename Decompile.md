@@ -55,7 +55,7 @@ E → E R           // return from the method
   | G E C'        // while loop
   | C' E E        // if-else
   | S             // switch
-  | V" T          // throw a Throwable
+  | T"            // throw a Throwable
   | T'            // handle exceptions
 
 V" → V
@@ -81,11 +81,15 @@ F' → V V F        // putfield
 N'M → V N'M       // recursive
     | NM
 
-S → V ST E'       //
-  | V SL E'
+S  → V ST E'      //
+   | V SL E'
 E' → E' E         //
 
+T" → V" T         // throw
 T' → E Y          // single try-catch block
    | T' Y         // try and multi-catch block
-Y → A E           // catch block
+Y  → A E          // catch block
+F" → E J R  A J T"  A E R'             // try-finally
+   | E G  Y G  J R  A J T"  A E R'     // try-catch-finally
+   | E G  Y  J R  A J T"  A E R'       // try-catch-finally
 ````
