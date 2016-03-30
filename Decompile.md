@@ -41,5 +41,6 @@ From `invokevirtual`(0xb6) to `invokedynamic`(0xba)|**I**
 `instanceof`(0xc1)|**C<sub>I</sub>**
 `monitorenter`(0xc2)|**M<sub>i</sub>**
 `monitorexit`(0xc3)|**M<sub>o</sub>**
+`wide`(0xc4)|**W**
 `ifnull`(0xc6), `ifnonnull`(0xc7)|**C<sub>O</sub>**
 Other|**ε**
