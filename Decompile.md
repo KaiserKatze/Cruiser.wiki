@@ -42,6 +42,9 @@ Opcodes from `getstatic`(0xb2) to `putfield`(0xb5) will be defined as **F**.
 
 Opcodes from `invokevirtual`(0xb6) to `invokedynamic`(0xba) will be defined as **I**.
 
-Opcodes `new`(0xbb), `newarray`(0xbc) and `anewarray`(0xbd) will be defined as **N**.
+Opcode `new`(0xbb) will be defined as **N**;
+opcode `newarray`(0xbc) will be defined as **N<sub>A</sub>**;
+opcode `anewarray`(0xbd) will be defined as **N'<sub>A</sub>**.
+
 
 Opcodes that aren't mentioned here will be defined as **ε**.
