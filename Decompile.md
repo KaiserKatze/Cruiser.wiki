@@ -44,3 +44,25 @@ From `invokevirtual`(0xb6) to `invokedynamic`(0xba)|**I**
 `wide`(0xc4)|**W**
 `ifnull`(0xc6), `ifnonnull`(0xc7)|**C<sub>O</sub>**
 Other|**ε**
+
+#### Productions
+Given _code_(**E**) retrieved from `Code` attribute, it could derive:
+````
+E → E R           // return from the method
+  | V V Σ         // arithmetic calculation
+  | V A           // assignment
+  | V V A'        // assignment of array entry
+  | G E C'        // while loop
+  | C' E E        // if-else
+  | I'            // invoke methods
+  | N dup I       // new object
+  
+
+C' → V V C        // compare integer values
+   | V V C C      // compare double values
+   | V Co         // compare object values
+
+I' → V I          // invoke instance methods without arguments
+   | I            // invoke static methods without arguments
+   | V I'         // invoke methods with arguments
+````
