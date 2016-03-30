@@ -48,51 +48,51 @@ Other|**ε**
 #### Productions
 Given _code_(**E**) retrieved from `Code` attribute, it could derive:
 ````
-E → E R           // return from the method
-  | V"            // solo value
-  | V" A          // assignment
-  | V" V" A'      // assignment of array entry
-  | G E C'        // while loop
-  | C' E E        // if-else
-  | S             // switch
-  | T"            // throw a Throwable
-  | T'            // handle exceptions
-  | Mi E Mo       // synchronized block
+E → E R                  // return from the method
+  | V"                   // solo value
+  | V" A                 // assignment
+  | V" V" A'             // assignment of array entry
+  | G E C'               // while loop
+  | C' E E               // if-else
+  | S                    // switch
+  | T"                   // throw a Throwable
+  | T'                   // handle exceptions
+  | Mi E Mo              // synchronized block
 
 V" → V
-   | V" V" Σ      // arithmetic calculation
-   | N I          // new object(Cruiser treat `dup` following `new` as another `new`)
-   | V NA         // new array
-   | N'M          // new multi-dimension aray
-   | I'           // invoke methods
-   | F'           // field access
+   | V" V" Σ             // arithmetic calculation
+   | N I                 // new object(Cruiser treat `dup` following `new` as another `new`)
+   | V NA                // new array
+   | N'M                 // new multi-dimension aray
+   | I'                  // invoke methods
+   | F'                  // field access
 
-C' → V V C        // compare integer values
-   | V V C C      // compare double values
-   | V Co         // compare object values
+C' → V V C               // compare integer values
+   | V V C C             // compare double values
+   | V Co                // compare object values
 
-I' → V I          // invoke instance methods without arguments
-   | I            // invoke static methods without arguments
-   | V I'         // invoke methods with arguments
+I' → V I                 // invoke instance methods without arguments
+   | I                   // invoke static methods without arguments
+   | V I'                // invoke methods with arguments
 
-F' → V V F        // putfield
-   | V F          // putstatic, getfield
-   | F            // getstatic
+F' → V V F               // putfield
+   | V F                 // putstatic, getfield
+   | F                   // getstatic
 
-N'M → V N'M       // recursive
+N'M → V N'M              // recursive
     | NM
 
-S  → V ST E'      // table switch
-   | V SL E'      // lookup switch
-E' → E' E         // expressions following switches
+S  → V ST E'             // table switch
+   | V SL E'             // lookup switch
+E' → E' E                // expressions following switches
 
-T" → V" T         // throw
-T' → E Y          // single try-catch block
-   | T' Y         // try and multi-catch block
-Y  → A E          // catch block
+T" → V" T                // throw
+T' → E Y                 // single try-catch block
+   | T' Y                // try and multi-catch block
+Y  → A E                 // catch block
 
-F" → E F"                              // single try-finally could result from this grammar
-   | G Y F"                            // add one catch block
-   | G F"                              // `javac` compiler used to output necessary `goto`
-   | J R  A J T" A E R'                // finally block
+F" → E F"                // single try-finally could result from this grammar
+   | G Y F"              // add one catch block
+   | G F"                // `javac` compiler used to output necessary `goto`
+   | J R  A J T" A E R'  // finally block
 ````
