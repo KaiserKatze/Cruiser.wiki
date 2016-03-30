@@ -106,4 +106,3 @@ W' → W iinc
    | W istore | W fstore | W astore | W lstore | W dstore
    | W ret
 ````
-> [ ] `checkcast` and `instanceof` isn't produced well.
