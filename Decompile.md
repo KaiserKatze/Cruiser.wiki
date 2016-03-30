@@ -49,14 +49,22 @@ Other|**ε**
 Given _code_(**E**) retrieved from `Code` attribute, it could derive:
 ````
 E → E R           // return from the method
-  | V V Σ         // arithmetic calculation
-  | V A           // assignment
-  | V V A'        // assignment of array entry
+  | V"            // solo value
+  | V" A          // assignment
+  | V" V" A'      // assignment of array entry
   | G E C'        // while loop
   | C' E E        // if-else
-  | I'            // invoke methods
-  | N dup I       // new object
-  
+  | S             // switch
+  | V" T          // throw a Throwable
+  | T'            // handle exceptions
+
+V" → V
+   | V" V" Σ      // arithmetic calculation
+   | N I          // new object(Cruiser treat `dup` following `new` as another `new`)
+   | V NA         // new array
+   | N'M          // new multi-dimension aray
+   | I'           // invoke methods
+   | F'           // field access
 
 C' → V V C        // compare integer values
    | V V C C      // compare double values
@@ -65,4 +73,19 @@ C' → V V C        // compare integer values
 I' → V I          // invoke instance methods without arguments
    | I            // invoke static methods without arguments
    | V I'         // invoke methods with arguments
+
+F' → V V F        // putfield
+   | V F          // putstatic, getfield
+   | F            // getstatic
+
+N'M → V N'M       // recursive
+    | NM
+
+S → V ST E'       //
+  | V SL E'
+E' → E' E         //
+
+T' → E Y          // single try-catch block
+   | T' Y         // try and multi-catch block
+Y → A E           // catch block
 ````
