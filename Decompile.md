@@ -59,8 +59,11 @@ E  → E R                 // return from the method
    | T'                  // handle exceptions
    | Mi E Mo             // synchronized block
    | ε                   // empty
+   | W'
 
-V" → V
+V" → V                   // solo value
+   | V" V" V'            // retrieve entry from array
+   | V" L                // get length of the array
    | V" V" Σ             // arithmetic calculation
    | N I                 // new object(Cruiser treat `dup` following `new` as another `new`)
    | V NA                // new array
@@ -71,6 +74,7 @@ V" → V
 C' → V V C               // compare integer values
    | V V C C             // compare double values
    | V Co                // compare object values
+   | V" CI               // instanceof
 
 I' → V I                 // invoke instance methods without arguments
    | I                   // invoke static methods without arguments
@@ -96,4 +100,10 @@ F" → E F"                // single try-finally could result from this grammar
    | G Y F"              // add one catch block
    | G F"                // `javac` compiler used to output necessary `goto`
    | J R  A J T" A E R'  // finally block
+
+W' → W iinc
+   | W iload | W fload | W aload | W lload | W dload
+   | W istore | W fstore | W astore | W lstore | W dstore
+   | W ret
 ````
+> [ ] `checkcast` and `instanceof` isn't produced well.
