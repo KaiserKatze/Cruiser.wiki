@@ -57,6 +57,7 @@ E → E R           // return from the method
   | S             // switch
   | T"            // throw a Throwable
   | T'            // handle exceptions
+  | Mi E Mo       // synchronized block
 
 V" → V
    | V" V" Σ      // arithmetic calculation
@@ -81,9 +82,9 @@ F' → V V F        // putfield
 N'M → V N'M       // recursive
     | NM
 
-S  → V ST E'      //
-   | V SL E'
-E' → E' E         //
+S  → V ST E'      // table switch
+   | V SL E'      // lookup switch
+E' → E' E         // expressions following switches
 
 T" → V" T         // throw
 T' → E Y          // single try-catch block
