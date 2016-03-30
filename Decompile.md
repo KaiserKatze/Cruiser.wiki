@@ -26,4 +26,22 @@ Opcodes from `iastore`(0x4f) to `sastore`(0x56) will be defined as **A'**.
 
 Opcodes from `iadd`(0x60) to `iinc`(0x84) will be defined as **Σ**, which means _calculation_.
 
+Opcodes from `lcmp`(0x94) to `if_acmpne`(0xa6) will be defined as **C**, which means _comparison_.
+
+Opcode `goto`(0xa7) will be defined as **G**;
+
+opcode `jsr`(0xa8) will be defined as **J**;
+
+opcode `ret`(0xa9) will be defined as **R'**.
+
+Opcode `tableswitch`(0xaa) and opcode `lookupswitch`(0xab) will be defined as **W**.
+
+Opcodes from `ireturn`(0xac) to `return`(0xb1) will be defined as **R**.
+
+Opcodes from `getstatic`(0xb2) to `putfield`(0xb5) will be defined as **F**.
+
+Opcodes from `invokevirtual`(0xb6) to `invokedynamic`(0xba) will be defined as **I**.
+
+Opcodes `new`(0xbb), `newarray`(0xbc) and `anewarray`(0xbd) will be defined as **N**.
+
 Opcodes that aren't mentioned here will be defined as **ε**.
