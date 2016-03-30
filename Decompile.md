@@ -18,10 +18,10 @@ To parse bytecode into tokens, we need to define a set of terminals, a set of no
 ### Mapping opcodes into symbols
 Opcodes from `aconst_null`(0x01) to `aload_3`(0x2d) will be defined as **`V`**, which means _value_.
 
-Opcodes from `iaload`(0x2e) to `saload`(0x35) will be defined as **`V'`**.
+Opcodes from `iaload`(0x2e) to `saload`(0x35) will be defined as **V'**.
 
-Opcodes from `istore`(0x36) to `astore_3`(0x4e) will be defined as **`A`**, which means _assignment_.
+Opcodes from `istore`(0x36) to `astore_3`(0x4e) will be defined as **A**, which means _assignment_.
 
-Opcodes from `iastore`(0x4f) to `sastore`(0x56) will be defined as **`A'`**.
+Opcodes from `iastore`(0x4f) to `sastore`(0x56) will be defined as **A'**.
 
-Opcodes that aren't mentioned here will be defined as **`\epsilon`**.
+Opcodes that aren't mentioned here will be defined as **ε**.
