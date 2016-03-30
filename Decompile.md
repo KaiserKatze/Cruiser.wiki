@@ -16,7 +16,7 @@ When parsing method signature in `method_info`, aka parameter table and return t
 ## Context Free Grammar
 To parse bytecode into tokens, we need to define a set of terminals, a set of non-terminals, a set of productions and a start symbol.
 ### Mapping opcodes into symbols
-Opcodes from `aconst_null`(0x01) to `aload_3`(0x2d) will be defined as **`V`**, which means _value_.
+Opcodes from `aconst_null`(0x01) to `aload_3`(0x2d) will be defined as **V**, which means _value_.
 
 Opcodes from `iaload`(0x2e) to `saload`(0x35) will be defined as **V'**.
 
