@@ -57,3 +57,45 @@ BootstrapMethods                    |51.0           |7              |`ClassFile`
 RuntimeVisibleTypeAnnotations       |52.0           |8              |`ClassFile`,`field_info`,`method_info`
 RuntimeInvisibleTypeAnnotations     |52.0           |8              |`ClassFile`,`field_info`,`method_info`
 MethodParameters                    |52.0           |8              |`method_info`
+
+## Detailed
+Attributes in **Cruiser** source code are represented like:
+````C
+typedef struct
+{
+    u2     attribute_name_index;
+    u4     attribute_length;
+    u4     tag;
+    void * data;
+} attr_info;
+````
+Where `attribute_name_index` item is a valid index into the `constant_pool` table and represents an entry which is a [`Constant_Utf8_info`](https://github.com/donizyo/Cruiser/wiki/ConstantPool#Utf8); `attribute_length` item is the size of memory area consumed by `data` item; `tag` is a **Cruiser-specific** item, and it is assigned after **Cruiser** interprets the string represented by `attribute_name_index`.
+
+### ConstantValue
+```C
+struct attr_ConstantValue_info
+{
+    u2 constantvalue_index;
+};
+```
+
+### Code
+```C
+struct attr_Code_info
+{
+    u2          max_stack;
+    u2          max_locals;
+    u4          code_length;
+    u1        * code;
+    u2          exception_table_length;
+    struct exception_table_entry
+    {
+        u2 start_pc;
+        u2 end_pc;
+        u2 handler_pc;
+        u2 catch_type;
+    }         * exception_table;
+    u2          attributes_count;
+    attr_info * attributes;
+};
+```
