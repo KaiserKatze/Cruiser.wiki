@@ -7,6 +7,7 @@ Cruiser is a project for java disassembling, decompiling, runtime analysis. With
 * [Fields](https://github.com/donizyo/Cruiser/wiki/Fields)
 * [Methods](https://github.com/donizyo/Cruiser/wiki/Methods)
 * [Attributes](https://github.com/donizyo/Cruiser/wiki/Attributes)
+* [Verification](https://github.com/donizyo/Cruiser/wiki/Verification)
 * [Load and Link](https://github.com/donizyo/Cruiser/wiki/Load-and-Link)
 
 ## Reverse Engineering
