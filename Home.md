@@ -1,5 +1,5 @@
 # Cruiser Official Wiki
-Cruiser is a project for Java _disassembling_, _decompiling_, and _runtime analysis_. With a Cruiser, we sail all the way to Java island.
+**Cruiser** is a project for **Java** _disassembling_, _decompiling_, and _runtime analysis_. With a **Cruiser**, we sail all the way to **Java** island.
 
 ## Java Virtual Machine
 * [ClassFile](https://github.com/donizyo/Cruiser/wiki/ClassFile)
