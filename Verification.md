@@ -128,6 +128,17 @@ When a prospective `class` file is loaded by the Java Virtual Machine, the Java 
 
 * The constant pool must satisfy the constraints
 
+Constant Pool Entry|Item Requirements|Description
+-------------------|-----------------|-----------
+`CONSTANT_Class_info`|`name_index`-->`CONSTANT_Utf8_info`|Because arrays are objects, the opcodes _anewarray_ and _multianewarray_ - but not the opcode _new_ - can reference array "classes" via `CONSTANT_Class_info` structures in the `constant_pool` table. For such array classes, the name of the class is the descriptor of the array type.
+`CONSTANT_Fieldref_info`,<br/>`CONSTANT_Methodref_info`,<br/>`CONSTANT_InterfaceMethodref_info`|`class_index`-->`CONSTANT_Class_info`<br/>&&<br/>`name_and_type_index`-->`CONSTANT_NameAndType_info`|The `class_index` item of a `CONSTANT_Methodref_info` structure must be a class type, not an interface type.<br/>The `class_index` item of a `CONSTANT_InterfaceMethodref_info` structure must be an interface type.<br/>The `class_index` item of a `CONSTANT_Fieldref_info` structure may be either a class type or an interface type.<hr/>In a `CONSTANT_Fieldref_info`, the indicated descriptor must be a field descriptor. Otherwise, the indicated descriptor must be a method descriptor.<br/>If the name of the method of a `CONSTANT_Methodref_info` structure begins with a '<' ('\u003c'), then the name must be the special name `<init>`. The return type of such a method must be `void`.
+`CONSTANT_String_info`|`string_index`-->`CONSTANT_Utf8_info`|
+`CONSTANT_Integer_info`,<br/>`CONSTANT_Float_info`|
+`CONSTANT_Long_info`,<br/>`CONSTANT_Double_info`|
+`CONSTANT_NameAndType_info`|`name_index`-->`CONSTANT_Utf8_info`<br/>&&<br/>`descriptor_index`-->`CONSTANT_Utf8_info`|
+`CONSTANT_Utf8_info`||The `bytes` array contains the bytes of the string.<br/>No bytes may have the value (byte) 0.<br/>No byte may lie in the range (byte) 0xf0 to (byte) 0xff.
+`CONSTANT_MethodHandle_info`|1 <= `reference_kind` <= 9|If `reference_kind` == 1 (REF_getField), 2 (REF_getStatic), 3 (REF_putField), or 4 (REF_putStatic), then `reference_index`-->`CONSTANT_Fieldref_info`;<hr/>If `reference_kind` == 5 (REF_invokeVirtual) or 8 (REF_newInvokeSpecial), then `reference_index`-->`CONSTANT_Methodref_info`<hr/>If `reference_kind` == 6 (REF_invokeStatic) or 7 (REF_invokeSpecial), then<br/>if the `class` file version number is less then 52.0, then `reference_index`-->`CONSTANT_Methodref_info`<br/>else `reference_index`-->`CONSTANT_Methodref_info`\|\|`CONSTANT_InterfaceMethodref_info`.<hr/>If `reference_kind` == 9 (REF_invokeInterface), then `reference_index`-->`CONSTANT_InterfaceMethodref_info`<br/><br/><br/>If `reference_kind` == 5 (REF_invokeVirtual), 6 (REF_invokeStatic), 7 (REF_invokeSpecial), or 9 (REF_invokeInterface), then the name of the method represented by a `CONSTANT_Methodref_info` structure or a `CONSTANT_InterfaceMethodref_info` structure must not be `<init>` or `<clinit>`.<hr/>If `reference_kind` == 8 (REF_newInvokeSpecial), the name of the method represented by a `CONSTANT_Methodref_info` structure must be `<init>`.
+
 # Constraints on Java Virtual Machine Code
 The code for a method, instance initialization method, or class or interface
 initialization method is stored in the code array of the `Code` attribute
