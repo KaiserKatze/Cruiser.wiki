@@ -153,29 +153,29 @@ and what the operands of individual instructions must be.
 The static constraints on the instructions in the code array are as follows:
 * Only instances of the instructions documented in [Instructions](https://github.com/donizyo/Cruiser/wiki/Instruction-Set#Instructions) may appear in the `code` array. Instances of instructions using the reserved opcodes or any opcodes not documented in this specification must not appear in the `code` array.
 
-If the `class` file version number is 51.0 or above, then neither the _jsr_ opcode nor the _jsr\_w_ opcode may appear in the code array.
+  If the `class` file version number is 51.0 or above, then neither the _jsr_ opcode nor the _jsr\_w_ opcode may appear in the code array.
 
 * The opcode of the first instruction in the `code` array begins at index 0.
 * For each instruction in the `code` array except the last, the index of the opcode of the next instruction equals the index of the opcode of the current instruction plus the length of that instruction, including all its opearands.
 
-The _wide_ instruction is treated like any other instruction for these purposes; the opcode specifying the opearation that a _wide_ instruction is to modify is treated as one of the operands of that _wide_ instruction. The opcode must never be directly reachable by the computation.
+  The _wide_ instruction is treated like any other instruction for these purposes; the opcode specifying the opearation that a _wide_ instruction is to modify is treated as one of the operands of that _wide_ instruction. The opcode must never be directly reachable by the computation.
 
 * The last byte of the last instruction in the code array must be the byte at index `code_length - 1`.
 
-The static constraints on the operands of instructions in the `code` array are as follows:
+  The static constraints on the operands of instructions in the `code` array are as follows:
 * The target of each jump and branch instruction (_jsr_, _jsr\_w_, _goto_, _goto\_w_, _ifeq_, _ifne_, _ifle_, _iflt_, _ifge_, _ifgt_, _ifnull_, _ifnonnull_, _if\_icmpeq_, _if\_icmpne_, _if\_icmple_, _if\_icmplt_, _if\_icmpge_, _if\_icmpgt_, _if\_acmpeq_, _if\_acmpne_) must be the opcode of an instruction within this method.
 
-The target of a jump or branch instruction must never be the opcode used to specify the operation to be modified by a _wide_ instruction; a jump or branch target may be the _wide_ instruction itself.
+  The target of a jump or branch instruction must never be the opcode used to specify the operation to be modified by a _wide_ instruction; a jump or branch target may be the _wide_ instruction itself.
 
 * Each target, including the default, of each _tableswitch_ instruction must be the opcode of an instruction within this method.
 
-Each _tableswitch_ instruction must have a number of entries in its jump table that is consistent with the value of its _low_ and _high_ jump table opearnds, and its _low_ value must be less than or equal to its _high_ value.
+  Each _tableswitch_ instruction must have a number of entries in its jump table that is consistent with the value of its _low_ and _high_ jump table opearnds, and its _low_ value must be less than or equal to its _high_ value.
 
-No target of a _tableswitch_ instruction may be the opcode use to specify the operation to be modified by a _wide_ instruction; a _tableswitch_ target may be a _wide_ instruction itself.
+  No target of a _tableswitch_ instruction may be the opcode use to specify the operation to be modified by a _wide_ instruction; a _tableswitch_ target may be a _wide_ instruction itself.
 
 * Each target, including the default, of each _lookupswitch_ instruction must be the opcode of and instruction within this method.
 
-Each _lookupswitch_ instruction must have a number of _match-offset_ pairs that is consistent with the value of its _nparis_ operand. The _match-offset_ pairs must be sorted in increasing numerical order by signed match value.
+  Each _lookupswitch_ instruction must have a number of _match-offset_ pairs that is consistent with the value of its _nparis_ operand. The _match-offset_ pairs must be sorted in increasing numerical order by signed match value.
 
 No target of a _lookupswitch_ instruction may be the opcode used to specify the operation to be modified by a _wide_ instruction; a _lookupswitch_ target may be a _wide_ instruction itself.
 
