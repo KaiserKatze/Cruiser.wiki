@@ -68,3 +68,101 @@ typedef struct
     } * data;
 } CONSTANT_String_info;
 ```
+
+#### `CONSTANT_Integer_info` and `CONSTANT_Float_info`
+The `CONSTANT_Integer_info` and `CONSTANT_Float_info` structures represent 4-byte numeric (`int` and `float`) constants:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u4 bytes;
+    } * data;
+} CONSTANT_Integer_info,
+        CONSTANT_Float_info;
+```
+
+#### `CONSTANT_Long_info` and `CONSTANT_Double_info`
+The `CONSTANT_Long_info` and `CONSTANT_Double_info` represent 8-byte numeric (`long` and `double`) constants:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u4 high_bytes;
+        u4 low_bytes;
+    } * data;
+} CONSTANT_Long_info,
+        CONSTANT_Double_info;
+```
+
+#### `CONSTANT_NameAndType_info`
+The `CONSTANT_NameAndType_info` structure is used to represent a field or method, without indicating which class or interface type it belongs to:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u2 name_index;
+        u2 descriptor_index;
+    } * data;
+} CONSTANT_NameAndType_info;
+```
+
+#### `CONSTANT_Utf8_info`
+The `CONSTANT_Utf8_info` structure is used to represent constant string values:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u2 length;
+        u1 *bytes;
+    } * data;
+} CONSTANT_Utf8_info;
+```
+
+#### `CONSTANT_MethodHandle_info`
+The `CONSTANT_MethodHandle_info` structure is used to represent a method handle:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u1 reference_kind;
+        u2 reference_index;
+    } * data;
+} CONSTANT_MethodHandle_info;
+```
+
+#### `CONSTANT_MethodType_info`
+The `CONSTANT_MethodType_info` structure is used to represent a method type:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u2 descriptor_index;
+    } * data;
+} CONSTANT_MethodType_info;
+```
+
+#### `CONSTANT_InvokeDynamic_info`
+The `CONSTANT_InvokeDynamic_info` structure is used by an `invokedynamic` instruction to specify a bootstrap method, the dynamic invocation name, the argument and return types of the call, and optionally, a sequence of additional constants called _static arguments_ to the bootstrap method.
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u2 bootstrap_method_attr_index;
+        u2 name_and_type_index;
+    } * data;
+} CONSTANT_InvokeDynamic_info;
+```
