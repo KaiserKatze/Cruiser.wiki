@@ -130,14 +130,14 @@ When a prospective `class` file is loaded by the Java Virtual Machine, the Java 
 
 Constant Pool Entry|Item Requirements|Description
 -------------------|-----------------|-----------
-`CONSTANT_Class_info`|`name_index`-->`CONSTANT_Utf8_info`|Because arrays are objects, the opcodes _anewarray_ and _multianewarray_ - but not the opcode _new_ - can reference array "classes" via `CONSTANT_Class_info` structures in the `constant_pool` table. For such array classes, the name of the class is the descriptor of the array type.
-`CONSTANT_Fieldref_info`,<br/>`CONSTANT_Methodref_info`,<br/>`CONSTANT_InterfaceMethodref_info`|`class_index`-->`CONSTANT_Class_info`<br/>&&<br/>`name_and_type_index`-->`CONSTANT_NameAndType_info`|The `class_index` item of a `CONSTANT_Methodref_info` structure must be a class type, not an interface type.<br/>The `class_index` item of a `CONSTANT_InterfaceMethodref_info` structure must be an interface type.<br/>The `class_index` item of a `CONSTANT_Fieldref_info` structure may be either a class type or an interface type.<hr/>In a `CONSTANT_Fieldref_info`, the indicated descriptor must be a field descriptor. Otherwise, the indicated descriptor must be a method descriptor.<br/>If the name of the method of a `CONSTANT_Methodref_info` structure begins with a '<' ('\u003c'), then the name must be the special name `<init>`. The return type of such a method must be `void`.
-`CONSTANT_String_info`|`string_index`-->`CONSTANT_Utf8_info`|
+`CONSTANT_Class_info`|`name_index`→`CONSTANT_Utf8_info`|Because arrays are objects, the opcodes _anewarray_ and _multianewarray_ - but not the opcode _new_ - can reference array "classes" via `CONSTANT_Class_info` structures in the `constant_pool` table. For such array classes, the name of the class is the descriptor of the array type.
+`CONSTANT_Fieldref_info`,<br/>`CONSTANT_Methodref_info`,<br/>`CONSTANT_InterfaceMethodref_info`|`class_index`→`CONSTANT_Class_info`<br/>&&<br/>`name_and_type_index`→`CONSTANT_NameAndType_info`|The `class_index` item of a `CONSTANT_Methodref_info` structure must be a class type, not an interface type.<br/>The `class_index` item of a `CONSTANT_InterfaceMethodref_info` structure must be an interface type.<br/>The `class_index` item of a `CONSTANT_Fieldref_info` structure may be either a class type or an interface type.<hr/>In a `CONSTANT_Fieldref_info`, the indicated descriptor must be a field descriptor. Otherwise, the indicated descriptor must be a method descriptor.<br/>If the name of the method of a `CONSTANT_Methodref_info` structure begins with a '<' ('\u003c'), then the name must be the special name `<init>`. The return type of such a method must be `void`.
+`CONSTANT_String_info`|`string_index`→`CONSTANT_Utf8_info`|
 `CONSTANT_Integer_info`,<br/>`CONSTANT_Float_info`|
 `CONSTANT_Long_info`,<br/>`CONSTANT_Double_info`|
-`CONSTANT_NameAndType_info`|`name_index`-->`CONSTANT_Utf8_info`<br/>&&<br/>`descriptor_index`-->`CONSTANT_Utf8_info`|
+`CONSTANT_NameAndType_info`|`name_index`→`CONSTANT_Utf8_info`<br/>&&<br/>`descriptor_index`→`CONSTANT_Utf8_info`|
 `CONSTANT_Utf8_info`||The `bytes` array contains the bytes of the string.<br/>No bytes may have the value (byte) 0.<br/>No byte may lie in the range (byte) 0xf0 to (byte) 0xff.
-`CONSTANT_MethodHandle_info`|1 <= `reference_kind` <= 9|If `reference_kind` == 1 (REF_getField), 2 (REF_getStatic), 3 (REF_putField), or 4 (REF_putStatic), then `reference_index`-->`CONSTANT_Fieldref_info`;<hr/>If `reference_kind` == 5 (REF_invokeVirtual) or 8 (REF_newInvokeSpecial), then `reference_index`-->`CONSTANT_Methodref_info`<hr/>If `reference_kind` == 6 (REF_invokeStatic) or 7 (REF_invokeSpecial), then<br/>if the `class` file version number is less then 52.0, then `reference_index`-->`CONSTANT_Methodref_info`<br/>else `reference_index`-->`CONSTANT_Methodref_info`\|\|`CONSTANT_InterfaceMethodref_info`.<hr/>If `reference_kind` == 9 (REF_invokeInterface), then `reference_index`-->`CONSTANT_InterfaceMethodref_info`<br/><br/><br/>If `reference_kind` == 5 (REF_invokeVirtual), 6 (REF_invokeStatic), 7 (REF_invokeSpecial), or 9 (REF_invokeInterface), then the name of the method represented by a `CONSTANT_Methodref_info` structure or a `CONSTANT_InterfaceMethodref_info` structure must not be `<init>` or `<clinit>`.<hr/>If `reference_kind` == 8 (REF_newInvokeSpecial), the name of the method represented by a `CONSTANT_Methodref_info` structure must be `<init>`.
+`CONSTANT_MethodHandle_info`|1 ≤ `reference_kind` ≤ 9|If `reference_kind` == 1 (REF_getField), 2 (REF_getStatic), 3 (REF_putField), or 4 (REF_putStatic), then `reference_index`→`CONSTANT_Fieldref_info`;<hr/>If `reference_kind` == 5 (REF_invokeVirtual) or 8 (REF_newInvokeSpecial), then `reference_index`→`CONSTANT_Methodref_info`<hr/>If `reference_kind` == 6 (REF_invokeStatic) or 7 (REF_invokeSpecial), then<br/>if the `class` file version number is less then 52.0, then `reference_index`→`CONSTANT_Methodref_info`<br/>else `reference_index`→`CONSTANT_Methodref_info`\|\|`CONSTANT_InterfaceMethodref_info`.<hr/>If `reference_kind` == 9 (REF_invokeInterface), then `reference_index`→`CONSTANT_InterfaceMethodref_info`<br/><br/><br/>If `reference_kind` == 5 (REF_invokeVirtual), 6 (REF_invokeStatic), 7 (REF_invokeSpecial), or 9 (REF_invokeInterface), then the name of the method represented by a `CONSTANT_Methodref_info` structure or a `CONSTANT_InterfaceMethodref_info` structure must not be `<init>` or `<clinit>`.<hr/>If `reference_kind` == 8 (REF_newInvokeSpecial), the name of the method represented by a `CONSTANT_Methodref_info` structure must be `<init>`.
 
 # Constraints on Java Virtual Machine Code
 The code for a method, instance initialization method, or class or interface
@@ -150,7 +150,8 @@ The static constraints on the code in a `class` file specify
 how Java Virtual Machine instructions must be laid out in the `code` array
 and what the operands of individual instructions must be.
 
-The static constraints on the instructions in the code array are as follows:
+The static constraints on the **instructions** in the code array are as follows:
+
 * Only instances of the instructions documented in [Instructions](https://github.com/donizyo/Cruiser/wiki/Instruction-Set#Instructions) may appear in the `code` array. Instances of instructions using the reserved opcodes or any opcodes not documented in this specification must not appear in the `code` array.
 
   If the `class` file version number is 51.0 or above, then neither the _jsr_ opcode nor the _jsr\_w_ opcode may appear in the code array.
@@ -162,7 +163,8 @@ The static constraints on the instructions in the code array are as follows:
 
 * The last byte of the last instruction in the code array must be the byte at index `code_length - 1`.
 
-  The static constraints on the operands of instructions in the `code` array are as follows:
+The static constraints on the **operands** of instructions in the `code` array are as follows:
+
 * The target of each jump and branch instruction (_jsr_, _jsr\_w_, _goto_, _goto\_w_, _ifeq_, _ifne_, _ifle_, _iflt_, _ifge_, _ifgt_, _ifnull_, _ifnonnull_, _if\_icmpeq_, _if\_icmpne_, _if\_icmple_, _if\_icmplt_, _if\_icmpge_, _if\_icmpgt_, _if\_acmpeq_, _if\_acmpne_) must be the opcode of an instruction within this method.
 
   The target of a jump or branch instruction must never be the opcode used to specify the operation to be modified by a _wide_ instruction; a jump or branch target may be the _wide_ instruction itself.
@@ -177,7 +179,7 @@ The static constraints on the instructions in the code array are as follows:
 
   Each _lookupswitch_ instruction must have a number of _match-offset_ pairs that is consistent with the value of its _nparis_ operand. The _match-offset_ pairs must be sorted in increasing numerical order by signed match value.
 
-No target of a _lookupswitch_ instruction may be the opcode used to specify the operation to be modified by a _wide_ instruction; a _lookupswitch_ target may be a _wide_ instruction itself.
+  No target of a _lookupswitch_ instruction may be the opcode used to specify the operation to be modified by a _wide_ instruction; a _lookupswitch_ target may be a _wide_ instruction itself.
 
 * The operand of each _ldc_ instruction and each _ldc\_w_ instruction must be a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type:
   - `CONSTANT_Integer`, `CONSTANT_Float`, or `CONSTANT_String`, if the `class` file version number is less than 49.0
@@ -186,10 +188,50 @@ No target of a _lookupswitch_ instruction may be the opcode used to specify the 
 
 * The operands of each _ldc2\_w_ instruction must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type `CONSTANT_Long` or `CONSTANT_Double`.
 
-The subsequent constant pool index must also be a valid index into the constant pool, and the constant pool entry at that index must not be used.
+  The subsequent constant pool index must also be a valid index into the constant pool, and the constant pool entry at that index must not be used.
 
 * The operands of each _getfield_, _putfield_, _getstatic_, and _putstatic_ instruction must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must of type `CONSTANT_Fieldref`.
 
-* The _indexbyte_ operands of each _invokevirtual_
+* The _indexbyte_ operands of each _invokevirtual_ instruction must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type `CONSTANT_Methodref`.
+
+* The _indexbyte_ operands of each _invokespecial_ and _invokestatic_ instruction must represent a valid index into the `constant_pool` table. If the `class` file version number is less than 52.0, the constant pool entry referenced by that index must be of type `CONSTANT_Methodref`; if the `class` file version number is 52.0 or above, the constant pool entry referenced by that index must be of type `CONSTANT_Methodref` or `CONSTANT_InterfaceMethodref`.
+
+* The _indexbyte_ operands of each _invokeinterface_ instruction must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type `CONSTANT_InterfaceMethodref`.
+
+  The value of the _count_ operand of each _invokeinterface_ instruction must reflect the number of local variables necessary to store the arguments to be passed to the interface method, as implied by the descriptor of the `CONSTANT_NameAndType_info` structure referenced by the `CONSTANT_InterfaceMethodref` constant pool entry.
+
+  The fourth operand byte of each _invokeinterface_ instruction must have the value zero.
+
+* The _indexbyte_ operands of each _invokedynamic_ instruction must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type `CONSTANT_InvokeDynamic`.
+
+  The third and fourth operand bytes of each _invokedynamic_ instruction must have the value zero.
+
+* Only the _invokespecial_ instruction is allowed to invoke an instance initialization method.
+
+  No other method whose name begins with the character '<' ('\u003c') may be called by the method invocation instructions. In particular, the class or interface initialization method specially named `<clinit>` is never called explicitly from Java Virtual Machine instructions, but only implicitly by the Java Virtual Machine itself.
+
+* The operands of each _instanceof_, _checkcast_, _new_ and _anewarray_ instruction, and the _indexbyte_ operands of each _multianewarray_ instruction, must represent a valid index into the `constant_pool` table. The constant pool entry referenced by that index must be of type `CONSTANT_Class`.
+
+* No _new_ instruction may referenced a constant pool entry of type `CONSTANT_Class` that represents an array type. The _new_ instruction cannot be used to create an array.
+
+* No _anewarray_ instruction may be used to create an array of more than 255 dimensions.
+
+* A _multianewarray_ instruction must be used only to create an array of a type that has at least as many dimensions as the value of its _dimensions_ operand. That is, while a _multianewarray_ instruction is not required to create all of the dimensions of the array type referenced by its _indexbyte_ operands, it must not attempt to create more dimensions than are in the array type.
+
+  The _dimensions_ operand of each _multianewarray_ instruction must not be zero.
+
+* The _atype_ operand of each _newarray_ instruction must take one of the values `T_BOOLEAN` (4), `T_CHAR` (5), `T_FLOAT` (6), `T_DOUBLE` (7), `T_BYTE` (8), `T_SHORT` (9), `T_INIT` (10), or `T_LONG` (11).
+
+* The _index_ operand of each _iload_, _fload_, _aload_, _istore_, _fstore_, _astore_, _iinc_, and _ret_ instruction must be a non-negative integer no greater than `max_locals - 1`.
+
+  The implicit index of each _iload\_<n>_, _fload\_<n>_, _aload\_<n>_, _istore\_<n>_, _fstore\_<n>_, and _astore\_<n>_ instruction must be no greater than `max_locals - 1`.
+
+* The _index_ operand of each _lload_, _dload_, _lstore_, and _dstore_ instruction must be no greater than `max_locals - 2`.
+
+  The implicit index of each _lload\_<n>_, _dload\_<n>_, _lstore\_<n>_, and _dstore\_<n>_ instruction must be no greater than `max_locals - 2`.
+
+* The _indexbyte_ operands of each _wide_ instruction modifying an _iload_, _fload_, _aload_, _istore_, _fsotre_, _astore_, _iinc_ or _ret_ instruction must represent a non-negative integer no greater than `max_locals - 1`.
+
+  The _indexbyte_ opearnds of each _wide_ instruction modifying an _lload_, _dload_, _lstore_, or _dstore_ instruction must represent a non-negative integer no greater than `max_locals - 2`.
 
 ## Structural Constraints
