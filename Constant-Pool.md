@@ -55,3 +55,16 @@ typedef struct
         CONSTANT_Fieldref_info,
         CONSTANT_InterfaceMethodref_info;
 ```
+
+#### `CONSTANT_String_info`
+The `CONSTANT_String_info` structure is used to represent constant objects of the type `String`:
+```C
+typedef struct
+{
+    u1 tag;
+    struct
+    {
+        u2 string_index;
+    } * data;
+} CONSTANT_String_info;
+```
