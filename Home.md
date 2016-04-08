@@ -3,7 +3,7 @@
 
 ## Java Virtual Machine
 * [ClassFile](https://github.com/donizyo/Cruiser/wiki/ClassFile)
-* [Constant pool](https://github.com/donizyo/Cruiser/wiki/ConstantPool)
+* [Constant pool](https://github.com/donizyo/Cruiser/wiki/Constant-Pool)
 * [Fields](https://github.com/donizyo/Cruiser/wiki/Fields)
 * [Methods](https://github.com/donizyo/Cruiser/wiki/Methods)
 * [Attributes](https://github.com/donizyo/Cruiser/wiki/Attributes)
