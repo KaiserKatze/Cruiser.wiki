@@ -32,31 +32,28 @@ The predefined attributes are categorized into 3 groups according to their purpo
     * Deprecated
 
 ## Overview
-Attribute                           |`class` Version|Java SE Version|Location
-------------------------------------|---------------|---------------|--------------------------------------
-ConstantValue                       |45.3           |1.0.2          |`field_info`
-Code                                |45.3           |1.0.2          |`method_info`
-Exceptions                          |45.3           |1.0.2          |`method_info`
-SourceFile                          |45.3           |1.0.2          |`ClassFile`
-LineNumberTable                     |45.3           |1.0.2          |`Code`
-LocalVariableTable                  |45.3           |1.0.2          |`Code`
-InnerClasses                        |45.3           |1.1            |`ClassFile`
-Synthetic                           |45.3           |1.1            |`ClassFile`,`field_info`,`method_info`
-Deprecated                          |45.3           |1.1            |`ClassFile`,`field_info`,`method_info`
-EnclosingMethod                     |49.0           |5.0            |`ClassFile`
-Signature                           |49.0           |5.0            |`ClassFile`,`field_info`,`method_info`
-SourceDebugExtension                |49.0           |5.0            |`ClassFile`
-LocalVariableTypeTable              |49.0           |5.0            |`method_info`
-RuntimeVisibleAnnotations           |49.0           |5.0            |`ClassFile`,`field_info`,`method_info`
-RuntimeInvisibleAnnotations         |49.0           |5.0            |`ClassFile`,`field_info`,`method_info`
-RuntimeVisibleParameterAnntations   |49.0           |5.0            |`method_info`
-RuntimeInvisibleParameterAnnotations|49.0           |5.0            |`method_info`
-AnnotationDefault                   |49.0           |5.0            |`method_info`
-StackMapTable                       |50.0           |6              |`Code`
-BootstrapMethods                    |51.0           |7              |`ClassFile`
-RuntimeVisibleTypeAnnotations       |52.0           |8              |`ClassFile`,`field_info`,`method_info`
-RuntimeInvisibleTypeAnnotations     |52.0           |8              |`ClassFile`,`field_info`,`method_info`
-MethodParameters                    |52.0           |8              |`method_info`
+Attribute|`class` Version|Java SE Version|Location
+---------|---------------|---------------|--------
+ConstantValue|45.3|1.0.2|`field_info`
+Code|45.3|1.0.2|`method_info`
+Exceptions|45.3|1.0.2|`method_info`
+SourceFile|45.3|1.0.2|`ClassFile`
+LineNumberTable|45.3|1.0.2|`Code`
+LocalVariableTable|45.3|1.0.2|`Code`
+InnerClasses|45.3|1.1|`ClassFile`
+Synthetic|45.3|1.1|`ClassFile`,<br/>`field_info`,<br/>`method_info`
+Deprecated|45.3|1.1|`ClassFile`,<br/>`field_info`,<br/>`method_info`
+EnclosingMethod|49.0|5.0|`ClassFile`
+Signature|49.0|5.0|`ClassFile`,<br/>`field_info`,<br/>`method_info`
+SourceDebugExtension|49.0|5.0|`ClassFile`
+LocalVariableTypeTable|49.0|5.0|`method_info`
+RuntimeVisibleAnnotations,<br/>RuntimeInvisibleAnnotations|49.0|5.0|`ClassFile`,<br/>`field_info`,<br/>`method_info`
+RuntimeVisibleParameterAnntations,<br/>RuntimeInvisibleParameterAnnotations|49.0|5.0|`method_info`
+AnnotationDefault|49.0|5.0|`method_info`
+StackMapTable|50.0|6|`Code`
+BootstrapMethods|51.0|7|`ClassFile`
+RuntimeVisibleTypeAnnotations,<br/>RuntimeInvisibleTypeAnnotations|52.0|8|`ClassFile`,<br/>`field_info`,<br/>`method_info`
+MethodParameters|52.0|8|`method_info`
 
 ## Detailed
 Attributes in **Cruiser** source code are represented like:
