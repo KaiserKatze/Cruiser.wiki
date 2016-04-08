@@ -27,7 +27,7 @@ CONSTANT_MethodHandle|15
 CONSTANT_MethodType|16
 CONSTANT_InvokeDynamic|18
 
-## `CONSTANT_Class_info`
+#### `CONSTANT_Class_info`
 The `CONSTANT_Class_info` structure is used to represent a class or an interface:
 ```C
 typedef struct
@@ -40,7 +40,7 @@ typedef struct
 } CONSTANT_Class_info;
 ```
 
-## `CONSTANT_Fieldref_info`, `CONSTANT_Methodref_info`, and `CONSTANT_InterfaceMethodref_info`
+#### `CONSTANT_Fieldref_info`, `CONSTANT_Methodref_info`, and `CONSTANT_InterfaceMethodref_info`
 Fields, methods, and interface methods are represented by similar structures:
 ```C
 typedef struct
