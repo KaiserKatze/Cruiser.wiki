@@ -132,7 +132,7 @@ The static constraints on the **operands** of instructions in the `code` array a
 
 * The _index_ operand of each _lload_, _dload_, _lstore_, and _dstore_ instruction must be no greater than `max_locals - 2`.
 
-  The implicit index of each _lload\_<n>_, _dload\_<n>_, _lstore\_<n>_, and _dstore\_<n>_ instruction must be no greater than `max_locals - 2`.
+  The implicit index of each _lload_<n>_, _dload_<n>_, _lstore_<n>_, and _dstore_<n>_ instruction must be no greater than `max_locals - 2`.
 
 * The _indexbyte_ operands of each _wide_ instruction modifying an _iload_, _fload_, _aload_, _istore_, _fsotre_, _astore_, _iinc_ or _ret_ instruction must represent a non-negative integer no greater than `max_locals - 1`.
 
