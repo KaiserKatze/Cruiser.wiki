@@ -139,3 +139,24 @@ The static constraints on the **operands** of instructions in the `code` array a
   The _indexbyte_ opearnds of each _wide_ instruction modifying an _lload_, _dload_, _lstore_, or _dstore_ instruction must represent a non-negative integer no greater than `max_locals - 2`.
 
 ## Structural Constraints
+The structural constraints on the `code` array specify constraints on relationships between Java Virtual Machine instructions. The structural constraints are as follows:
+
+* Each instruction must only be executed with the appropriate type and number of arguments in the operand stack and local variable array, regardless of the execution path that leads to its invocation.
+
+  An instruction operating on values of type `int` is also permitted to operate on values of type `boolean`, `byte`, `char`, and `short`.
+
+* If an instruction can be executed along several different execution paths, the operand stack must have the same depth prior to the execution of the instruction, regardless of the path taken.
+
+* At no point during execution can the operand stack grow to a depth greater than that implied by the `max_stack` item.
+
+* At no point during execution can more values be popped from the operand stack than it contains.
+
+* At no point during execution can the order of the local variable pair holding a value of type `long` or `double` be reversed or the pair split up. At no point can the variable of such a pair be operated on individually.
+
+* No local variable (or local variable pair, in the case of a value of type `long` or `double`) can be accessed before it is assigned a value.
+
+* Each _invokespecial_ instruction must name an instance initialization method, a method in the current class or interface, a method in a superclass of the current class, a method in a direct superinterface of the current class or interface, or a method in Object.
+
+  When an instance initialization method is invoked, an uninitialized class instance must be in an appropriate position on the operand stack. An instance initialization method must never be invoked on an initialized class instance.
+
+  If an _invokespecial_ instruction names an instance initialization method and the target reference on the operand stack is an uninitialized class instance for the current class, then _invokespecial_ must name an instance initialization method from the current class or its direct superclass.
