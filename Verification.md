@@ -128,11 +128,11 @@ The static constraints on the **operands** of instructions in the `code` array a
 
 * The _index_ operand of each _iload_, _fload_, _aload_, _istore_, _fstore_, _astore_, _iinc_, and _ret_ instruction must be a non-negative integer no greater than `max_locals - 1`.
 
-  The implicit index of each _iload\_<n>_, _fload\_<n>_, _aload\_<n>_, _istore\_<n>_, _fstore\_<n>_, and _astore\_<n>_ instruction must be no greater than `max_locals - 1`.
+  The implicit index of each _iload\_&lt;n&gt;_, _fload\_&lt;n&gt;_, _aload\_&lt;n&gt;_, _istore\_&lt;n&gt;_, _fstore\_&lt;n&gt;_, and _astore\_&lt;n&gt;_ instruction must be no greater than `max_locals - 1`.
 
 * The _index_ operand of each _lload_, _dload_, _lstore_, and _dstore_ instruction must be no greater than `max_locals - 2`.
 
-  The implicit index of each _lload_<n>_, _dload_<n>_, _lstore_<n>_, and _dstore_<n>_ instruction must be no greater than `max_locals - 2`.
+  The implicit index of each _lload\_&lt;n&gt;_, _dload\_&lt;n&gt;_, _lstore\_&lt;n&gt;_, and _dstore\_&lt;n&gt;_ instruction must be no greater than `max_locals - 2`.
 
 * The _indexbyte_ operands of each _wide_ instruction modifying an _iload_, _fload_, _aload_, _istore_, _fsotre_, _astore_, _iinc_ or _ret_ instruction must represent a non-negative integer no greater than `max_locals - 1`.
 
