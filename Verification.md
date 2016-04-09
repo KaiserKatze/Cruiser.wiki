@@ -155,8 +155,34 @@ The structural constraints on the `code` array specify constraints on relationsh
 
 * No local variable (or local variable pair, in the case of a value of type `long` or `double`) can be accessed before it is assigned a value.
 
-* Each _invokespecial_ instruction must name an instance initialization method, a method in the current class or interface, a method in a superclass of the current class, a method in a direct superinterface of the current class or interface, or a method in Object.
+* Each _invokespecial_ instruction must name an instance initialization method, a method in the current class or interface, a method in a superclass of the current class, a method in a direct superinterface of the current class or interface, or a method in `Object`.
 
   When an instance initialization method is invoked, an uninitialized class instance must be in an appropriate position on the operand stack. An instance initialization method must never be invoked on an initialized class instance.
 
   If an _invokespecial_ instruction names an instance initialization method and the target reference on the operand stack is an uninitialized class instance for the current class, then _invokespecial_ must name an instance initialization method from the current class or its direct superclass.
+
+  If an _invokespecial_ instruction names an instance initialization method and the target reference on the operand stack is a class instance created by an earlier _new_ instruction, then _invokespecial_ must name an instance initialization method from the class of that class instance.
+
+  If an _invokespecial_ instruction names a method which is not an instance initialization method, then the type of the target reference on the operand stack must be assignment compatible with the current class.
+
+* Each instance initialization method, except for the instance initialization method derived from the constructor of class `Object`, must call either another instance initialization method of `this` or an instance initialization method of its direct superclass `super` before its instance memebers are _accessed_.
+
+  However, instance fields of `this` that are declared in the current class may be _assigned_ before calling any instance initialization method.
+
+* When any instance method is invoked or when any instance variable is accessed, the class instance that contains the instance method or instance variable must already be initialized.
+
+* If there is an uninitialized class instance in a local variable in code protected by an exception handler, then
+  - if the handler is inside an `<init>` method, the handler must throw an exception or loop forever
+  - if the handler is not inside an `<init>` method, the uninitialized class instance must remain uninitialized.
+
+* There must never be an uninitialized class instance on the operand stack or in a local variable when a _jsr_ or _jsr&#95;w_ instruction is executed.
+
+* The type of every class instance that is the target of a method invocation instruction must be assignment compatible with the class or interface type specified in the instruction.
+
+* The type of the arguments to each method invocation must be method invocation compatible with the method descriptor.
+
+* Each return instruction must match its method's return type:
+  - If the method returns a `boolean`, `byte`, `char`, `short`, or `int`, only the _ireturn_ instruction may be used.
+  - If the method returns a `float`, `long`, or `double`, only an _freturn_, _lreturn_, or _dreturn_ instruction, respectively, may be used.
+  - If the method returns a `reference` type, only _areturn_ instruction may be used, and the type of the returned value must be assignment compatible with the return descriptor of the method.
+  - All instance initialization methods, class or interface initialization methods, and methods declared to return `void` must use only the _return_ isntruction.
