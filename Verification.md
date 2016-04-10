@@ -163,7 +163,7 @@ The structural constraints on the `code` array specify constraints on relationsh
 
   If an _invokespecial_ instruction names an instance initialization method and the target reference on the operand stack is a class instance created by an earlier _new_ instruction, then _invokespecial_ must name an instance initialization method from the class of that class instance.
 
-  If an _invokespecial_ instruction names a method which is not an instance initialization method, then the type of the target reference on the operand stack must be assignment compatible with the current class.
+  If an _invokespecial_ instruction names a method which is not an instance initialization method, then the type of the target reference on the operand stack must be assignment compatible with the current class (JLS &sect;5.2).
 
 * Each instance initialization method, except for the instance initialization method derived from the constructor of class `Object`, must call either another instance initialization method of `this` or an instance initialization method of its direct superclass `super` before its instance memebers are _accessed_.
 
@@ -177,12 +177,43 @@ The structural constraints on the `code` array specify constraints on relationsh
 
 * There must never be an uninitialized class instance on the operand stack or in a local variable when a _jsr_ or _jsr&#95;w_ instruction is executed.
 
-* The type of every class instance that is the target of a method invocation instruction must be assignment compatible with the class or interface type specified in the instruction.
+* The type of every class instance that is the target of a method invocation instruction must be assignment compatible with the class or interface type specified in the instruction (JLS &sect;5.2).
 
-* The type of the arguments to each method invocation must be method invocation compatible with the method descriptor.
+* The type of the arguments to each method invocation must be method invocation compatible with the method descriptor (JLS &sect;5.3 &sect;4.3.3).
 
 * Each return instruction must match its method's return type:
   - If the method returns a `boolean`, `byte`, `char`, `short`, or `int`, only the _ireturn_ instruction may be used.
   - If the method returns a `float`, `long`, or `double`, only an _freturn_, _lreturn_, or _dreturn_ instruction, respectively, may be used.
-  - If the method returns a `reference` type, only _areturn_ instruction may be used, and the type of the returned value must be assignment compatible with the return descriptor of the method.
+  - If the method returns a `reference` type, only _areturn_ instruction may be used, and the type of the returned value must be assignment compatible with the return descriptor of the method (JLS &sect;5.2, &sect;4.3.3).
   - All instance initialization methods, class or interface initialization methods, and methods declared to return `void` must use only the _return_ isntruction.
+
+* The type of every class instance accessed by a _getfield_ instruction or modified by a _putfield_ instruction must be assignment compatible with the class type specified in the instruction (JLS &sect;5.2).
+
+* The type of every value stored by a _putfield_ or _putstatic_ instruction must be compatible with the descriptor with the descriptor of the field of the class instance or class being stored into:
+  - If the descriptor type is `boolean`, `byte`, `char`, `short`, or `int`, then the value must be an `int`.
+  - If the descriptor type is `float`, `long`, or `double`, then the value must be a `float`, `long`, or `double`, respectively.
+  - If the descriptor type is a `reference` type, then the value must be of a type that is assignment compatible with the descriptor type (JLS &sect;5.2).
+
+* The type of every value stored into an array by an _aastore_ instruction must be a `reference` type.
+
+  The component type of the array being stored into by the _aastore_ instruction must also be a `reference` type.
+
+* Each _athrow_ instruction must throw only values that are instances of class `Throwable` or subclasses or `Throwable`.
+
+  Each class mentioned a `catch_type` item of the `exception_table` array of the method's `Code_attribute` structure must be `Throwable` or a subclass of `Throwable`.
+
+* If _getfield_ or _putfield_ is used to access a `protected` field declared in a superclass that is a member of a different run-time package than the current class, then the type of the class instance being accessed must be the same as or a subclass of the current class.
+
+  If _invokevirtual_ or _invokespeicial_ is used to access a `protected` method declared in a superclass that is a member of a different run-time package than the current class, then the type of the class instance being accessed must be the same as or a subclass of the current class.
+
+* Execution never falls off the bottom of the `code` array.
+
+* No return address (a value of type `returnAddress`) may be loaded from a local variable.
+
+* The instruction following each _jsr_ or _jsr&#95;w_ instruction may be returned to only by a single _ret_ instruction.
+
+* No _jsr_ or _jsr&#95;w_ instruction that is returned to may be used to recursively call a subroutine if that subroutine is already present in the subroutine call chain. (Subroutines can be nested when using `try-finally` constructs from within a `finally` clause.)
+
+* Each instance of type `returnAddress` can be returned to at most once.
+
+  If a _ret_ instruction returns to a point in the subroutine call chain above the _ret_ instruction corresponding to a given instance of type `returnAddress`, then that instance can never be used as a return address.
