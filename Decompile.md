@@ -65,7 +65,7 @@ V" → V                   // solo value
    | V" V" V'            // retrieve entry from array
    | V" L                // get length of the array
    | V" V" Σ             // arithmetic calculation
-   | N I                 // new object(Cruiser treat `dup` following `new` as another `new`)
+   | N I                 // new object
    | V NA                // new array
    | N'M                 // new multi-dimension aray
    | I'                  // invoke methods
@@ -102,7 +102,15 @@ F" → E F"                // single try-finally could result from this grammar
    | J R  A J T" A E R'  // finally block
 
 W' → W iinc
-   | W iload | W fload | W aload | W lload | W dload
-   | W istore | W fstore | W astore | W lstore | W dstore
+   | W iload
+   | W fload
+   | W aload
+   | W lload
+   | W dload
+   | W istore
+   | W fstore
+   | W astore
+   | W lstore
+   | W dstore
    | W ret
 ````
