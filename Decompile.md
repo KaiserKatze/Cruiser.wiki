@@ -47,7 +47,8 @@ Other|**ε**
 
 #### Productions
 Given _code_(**E**) retrieved from `Code` attribute, it could derive:
-````
+
+<pre>
 E  → E R                 // return from the method
    | V"                  // solo value
    | V" A                // assignment
@@ -57,7 +58,7 @@ E  → E R                 // return from the method
    | S                   // switch
    | T"                  // throw a Throwable
    | T'                  // handle exceptions
-   | Mi E Mo             // synchronized block
+   | M<sub>i</sub> E M<sub>o</sub>              // synchronized block
    | ε                   // empty
    | W'
 
@@ -74,7 +75,7 @@ V" → V                   // solo value
 C' → V V C               // compare integer values
    | V V C C             // compare double values
    | V Co                // compare object values
-   | V" CI ifeq          // instanceof
+   | V" C<sub>I</sub> ifeq          // instanceof
 
 I' → V I                 // invoke instance methods without arguments
    | I                   // invoke static methods without arguments
@@ -85,7 +86,7 @@ F' → V V F               // putfield
    | F                   // getstatic
 
 N'M → V N'M              // recursive
-    | NM
+    | N<sub>M</sub>
 
 S  → V ST E'             // table switch
    | V SL E'             // lookup switch
@@ -113,4 +114,4 @@ W' → W iinc
    | W lstore
    | W dstore
    | W ret
-````
+</pre>
