@@ -67,14 +67,14 @@ V" → V                   // solo value
    | V" L                // get length of the array
    | V" V" Σ             // arithmetic calculation
    | N I                 // new object
-   | V NA                // new array
+   | V N<sub>A</sub>                 // new array
    | N'M                 // new multi-dimension aray
    | I'                  // invoke methods
    | F'                  // field access
 
 C' → V V C               // compare integer values
    | V V C C             // compare double values
-   | V Co                // compare object values
+   | V C<sub>o</sub>                // compare object values
    | V" C<sub>I</sub> ifeq          // instanceof
 
 I' → V I                 // invoke instance methods without arguments
